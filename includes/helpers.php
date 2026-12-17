@@ -91,22 +91,49 @@ function timeAgo(string $ts): string {
     return floor($s / 86400) . ' days ago';
 }
 
-/** Send a plain-text email through the server's configured PHP mail transport. */
+/** Send a plain-text email through the configured SMTP transport. */
 function sendMailMessage(string $to, string $subject, string $message): bool {
+    require_once __DIR__ . '/../PHPMailer-master/src/Exception.php';
+    require_once __DIR__ . '/../PHPMailer-master/src/PHPMailer.php';
+    require_once __DIR__ . '/../PHPMailer-master/src/SMTP.php';
+
     $to = trim($to);
-    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)
+        || SMTP_USERNAME === ''
+        || SMTP_PASSWORD === '') {
         return false;
     }
 
-    $headers = [
-        'MIME-Version: 1.0',
-        'Content-type: text/plain; charset=UTF-8',
-        'From: ' . MAIL_FROM_NAME . ' <' . MAIL_FROM . '>',
-        'Reply-To: ' . MAIL_FROM,
-    ];
-
-    $subjectHeader = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    return @mail($to, $subjectHeader, $message, implode("\r\n", $headers));
+    $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host = SMTP_HOST;
+        $mail->Port = SMTP_PORT;
+        $mail->SMTPAuth = true;
+        $mail->Username = SMTP_USERNAME;
+        $mail->Password = SMTP_PASSWORD;
+        $mail->SMTPOptions = [
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true,
+            ],
+        ];
+        $mail->SMTPSecure = SMTP_SECURE === 'ssl'
+            ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS
+            : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->setFrom(SMTP_USERNAME, MAIL_FROM_NAME);
+        $mail->addAddress($to);
+        $mail->isHTML(false);
+        $mail->CharSet = 'UTF-8';
+        $mail->Subject = $subject;
+        $mail->Body = $message;
+        $mail->send();
+        return true;
+    } catch (\PHPMailer\PHPMailer\Exception $e) {
+        error_log('MAILER ERROR: ' . $mail->ErrorInfo);
+        return false;
+    }
 }
 
 /** Send a notification to the email address belonging to an application user. */

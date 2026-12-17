@@ -34,12 +34,12 @@ try {
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'junmondonedo114@gmail.com';
-    $mail->Password   = 'aymhuymvzpidnjha'; // FIXED (no space)
+    $mail->Username   = SMTP_USERNAME;
+    $mail->Password   = SMTP_PASSWORD;
     $mail->SMTPSecure = 'ssl';
     $mail->Port       = 465;
 
-    $mail->setFrom('junmondonedo114@gmail.com', 'Gadget Store');
+    $mail->setFrom(SMTP_USERNAME, 'Gadget Store');
     $mail->addAddress($email);
 
     $mail->isHTML(true);

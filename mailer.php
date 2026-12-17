@@ -17,13 +17,13 @@ function sendResetEmail($email, $resetLink)
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'junmondonedo114@gmail.com';
-        $mail->Password   = 'aymhuymvzpidnjha';   // Gmail App Password
+        $mail->Username   = SMTP_USERNAME;
+        $mail->Password   = SMTP_PASSWORD;
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
         // EMAIL SETTINGS
-        $mail->setFrom('junmondonedo114@gmail.com', 'srams_postgres');
+        $mail->setFrom(SMTP_USERNAME, 'srams_postgres');
         $mail->addAddress($email);
 
         $mail->isHTML(true);

@@ -19,6 +19,11 @@ define('SEMANTIC_SERVICE_URL', 'http://127.0.0.1:8000/embed');
 
 define('MAIL_FROM', 'noreply@hnu.edu.ph');
 define('MAIL_FROM_NAME', 'SRAMS');
+define('SMTP_HOST', getenv('SMTP_HOST') ?: 'smtp.gmail.com');
+define('SMTP_PORT', (int) (getenv('SMTP_PORT') ?: 587));
+define('SMTP_USERNAME', getenv('SMTP_USERNAME') ?: '');
+define('SMTP_PASSWORD', getenv('SMTP_PASSWORD') ?: '');
+define('SMTP_SECURE', getenv('SMTP_SECURE') ?: 'tls');
 
 try {
     $pdo = new PDO(

@@ -90,11 +90,11 @@ trained data, such as `eng+fil`.
 
 ### Email notifications and password verification
 
-Configure the PHP server's mail transport before relying on notifications.
-`sendMailMessage()` uses PHP `mail()` and `MAIL_FROM` in `config/db.php`; on a
-local Windows/XAMPP setup, configure PHP to use an SMTP relay or local mail
-server, then restart Apache. The application reports when delivery fails and
-does not claim that a message was sent.
+Configure SMTP before relying on password reset or email notifications. Set
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_SECURE`
+in the PHP server environment (`tls` for Gmail on port 587, or `ssl` for port
+465), then restart the PHP server. `MAIL_FROM` and `MAIL_FROM_NAME` are in
+`config/db.php`; sent mail uses the SMTP username as the sender address.
 
 On an existing database, apply the password verification challenge table once:
 
