@@ -2,6 +2,8 @@
 /* ============================================================
    SRAMS — sign-in page
    ============================================================ */
+
+   // ako si jun//
 session_start();
 if (isset($_SESSION['user_id'])) { header('Location: dashboard.php'); exit; }
 
